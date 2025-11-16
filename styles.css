@@ -1,0 +1,260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#app {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+}
+
+#controls {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 1000;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    padding: 12px;
+}
+
+#status {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.status-item .label {
+    font-weight: 600;
+    color: #333;
+}
+
+.status-item span:last-child {
+    color: #666;
+}
+
+/* Heading arrow on map */
+.heading-arrow {
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 60px solid #3388ff;
+    opacity: 0.8;
+    position: relative;
+}
+
+.heading-arrow::after {
+    content: '';
+    position: absolute;
+    left: -15px;
+    top: 5px;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 45px solid white;
+}
+
+/* POI Controls */
+#poi-controls {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.control-group {
+    margin-bottom: 12px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+#distance-slider {
+    width: calc(100% - 60px);
+    vertical-align: middle;
+}
+
+#distance-value {
+    display: inline-block;
+    width: 50px;
+    text-align: right;
+    font-size: 12px;
+    color: #666;
+}
+
+#category-buttons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    flex: 1;
+    min-width: 70px;
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.category-btn.active {
+    background: #3388ff;
+    color: white;
+    border-color: #3388ff;
+}
+
+.category-btn:active {
+    transform: scale(0.95);
+}
+
+#search-btn {
+    width: 100%;
+    padding: 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s;
+}
+
+#search-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+#search-btn:not(:disabled):active {
+    transform: scale(0.98);
+    background: #218838;
+}
+
+/* Results Panel */
+#results-panel {
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    right: 0;
+    max-height: 50vh;
+    background: white;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -2px 16px rgba(0,0,0,0.2);
+    z-index: 1001;
+    transition: bottom 0.3s ease-out;
+    overflow: hidden;
+}
+
+#results-panel.visible {
+    bottom: 0;
+}
+
+#results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+#results-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+#close-results {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    line-height: 28px;
+}
+
+#results-list {
+    overflow-y: auto;
+    max-height: calc(50vh - 60px);
+    padding: 8px;
+}
+
+.poi-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.poi-item:active {
+    background: #e9ecef;
+}
+
+.poi-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.poi-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+    flex: 1;
+}
+
+.poi-distance {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+}
+
+.poi-type {
+    font-size: 12px;
+    color: #666;
+    text-transform: capitalize;
+}
+
+.poi-icon {
+    display: inline-block;
+    margin-right: 4px;
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Road Ahead - POI Finder</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <div id="map"></div>
+
+        <div id="controls">
+            <div id="status">
+                <div class="status-item">
+                    <span class="label">Location:</span>
+                    <span id="location-status">Getting location...</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Heading:</span>
+                    <span id="heading-status">Detecting...</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Method:</span>
+                    <span id="method-status">-</span>
+                </div>
+            </div>
+
+            <div id="poi-controls">
+                <div class="control-group">
+                    <label>Look ahead distance:</label>
+                    <input type="range" id="distance-slider" min="0.5" max="10" step="0.5" value="3">
+                    <span id="distance-value">3 km</span>
+                </div>
+
+                <div class="control-group">
+                    <label>Categories:</label>
+                    <div id="category-buttons">
+                        <button class="category-btn active" data-category="cafe">Coffee</button>
+                        <button class="category-btn active" data-category="restaurant">Food</button>
+                        <button class="category-btn active" data-category="fuel">Gas</button>
+                        <button class="category-btn active" data-category="toilets">Restroom</button>
+                    </div>
+                </div>
+
+                <button id="search-btn" disabled>Search Ahead</button>
+            </div>
+        </div>
+
+        <div id="results-panel">
+            <div id="results-header">
+                <h3>Nearby POIs</h3>
+                <button id="close-results">×</button>
+            </div>
+            <div id="results-list"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
